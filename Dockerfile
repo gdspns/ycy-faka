@@ -50,7 +50,7 @@ RUN set -eux; \
     ; \
     rm -rf /var/lib/apt/lists/* /var/lib/mysql; \
     # 数据目录一律落在 /data（单卷挂载），这里先把默认位置清掉
-    mkdir -p /data
+    mkdir -p /app/data && ln -s /app/data /data
 
 # 2) 打 session 对象注入硬化补丁重编 PHP，开关 session.harden 在 docker/php.ini 里打开。
 #    必须在装扩展之前：后面的扩展要对着重编后的头文件编译。
@@ -230,7 +230,7 @@ RUN set -eux; \
     chmod 755 "${ACG_HOME}"; \
     test -L "${ACG_HOME}/app/Plugin"
 
-VOLUME ["/data"]
+VOLUME ["/app/data"]
 
 EXPOSE 80 443
 
